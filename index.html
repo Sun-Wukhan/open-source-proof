@@ -42,6 +42,8 @@
           --merged-text: #3fb950;
           --open-bg: #2e2305;
           --open-text: #d29922;
+          --closed-bg: #33151a;
+          --closed-text: #f85149;
           color-scheme: dark;
         }
       }
@@ -207,6 +209,7 @@
       }
       .status-merged { background: var(--merged-bg); color: var(--merged-text); }
       .status-open { background: var(--open-bg); color: var(--open-text); }
+      .status-closed { background: var(--closed-bg); color: var(--closed-text); }
       .pr-meta {
         margin: 6px 0 0;
         color: var(--muted);
@@ -477,7 +480,7 @@
 
         <section aria-labelledby="open-heading">
           <h2 id="open-heading">Open pull requests under review</h2>
-          <p class="section-lede">Open pull requests, verified open on December 1, 2026.</p>
+          <p class="section-lede">Open pull requests, verified open on December 2, 2026.</p>
 
           <div class="table-wrap">
             <table>
@@ -893,10 +896,282 @@
             </table>
           </div>
         </section>
+
+        <section aria-labelledby="closed-heading">
+          <h2 id="closed-heading">Closed pull requests</h2>
+          <p class="section-lede">Pull requests closed without merging, newest first.</p>
+
+          <ul class="merged-list">
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/pytest-dev/pytest/pull/15379">pytest-dev/pytest#15379</a>
+                <span class="pr-title">Fix --fixtures crash when same-name fixtures tie on sort fields</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 26, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/prometheus-operator/prometheus-operator/pull/8877">prometheus-operator/prometheus-operator#8877</a>
+                <span class="pr-title">Fix `regex: &quot;&quot;` in relabel configs being dropped from generated configuration</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 26, 2026. Fixes empty regex values in relabel configs being dropped from the generated config.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/huggingface/sentence-transformers/pull/4437">huggingface/sentence-transformers#4437</a>
+                <span class="pr-title">[fix] Include learnable loss_fct parameters in the CrossEncoder.fit() optimizer</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 25, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/huggingface/huggingface_hub/pull/5432">huggingface/huggingface_hub#5432</a>
+                <span class="pr-title">[HfFileSystem] Fix bucket info() raising on a stale cached listing</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 24, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/woodpecker-ci/woodpecker/pull/7630">woodpecker-ci/woodpecker#7630</a>
+                <span class="pr-title">Set repo visibility in Gitea and Forgejo converters</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 24, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/huggingface/huggingface_hub/pull/5366">huggingface/huggingface_hub#5366</a>
+                <span class="pr-title">[HfFileSystem] Fix info(refresh=True) raising from a stale cache</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 17, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/huggingface/sentence-transformers/pull/4391">huggingface/sentence-transformers#4391</a>
+                <span class="pr-title">Fix LayerNorm.load raising TypeError on extra config keys</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 17, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/etcd-io/etcd/pull/22824">etcd-io/etcd#22824</a>
+                <span class="pr-title">scripts: remove bash namerefs from workspace module loaders for bash 3.2</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 16, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/huggingface/huggingface_hub/pull/5348">huggingface/huggingface_hub#5348</a>
+                <span class="pr-title">Fix filter_repo_objects so a bare directory pattern matches the folder contents</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 16, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/TheJambo/awesome-testing/pull/398">TheJambo/awesome-testing#398</a>
+                <span class="pr-title">Add pbt-sentry to Test Automation Frameworks</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 14, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/TheJambo/awesome-testing/pull/397">TheJambo/awesome-testing#397</a>
+                <span class="pr-title">Add pbt-sentry to Test Automation Frameworks</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 14, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/rclone/rclone/pull/10326">rclone/rclone#10326</a>
+                <span class="pr-title">filen: mark backend as case insensitive</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 12, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/grafana/grafana-influxdb-datasource/pull/141">grafana/grafana-influxdb-datasource#141</a>
+                <span class="pr-title">InfluxDB: Fix comment markers in Flux query editor</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 10, 2026. Fixes Ctrl+/ inserting SQL comment markers in the Flux query editor (grafana/grafana issue #87021).</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/prettier/prettier/pull/20477">prettier/prettier#20477</a>
+                <span class="pr-title">Fix extra blank line after folded block scalar with proseWrap: &quot;never&quot;</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 10, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/pypa/packaging/pull/1501">pypa/packaging#1501</a>
+                <span class="pr-title">Reject bool version parts in Version.from_parts and __replace__</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 10, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/expo/expo/pull/53175">expo/expo#53175</a>
+                <span class="pr-title">[cli] Probe loopback addresses when checking if a port is free</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 9, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/argoproj/argo-cd/pull/30589">argoproj/argo-cd#30589</a>
+                <span class="pr-title">fix: AppProject destination deny (!name / !server) vetoes when it positively matches the cluster</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 9, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/vitest-dev/vitest/pull/11923">vitest-dev/vitest#11923</a>
+                <span class="pr-title">test(e2e): cover related selection for query-suffixed imports</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 9, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/huggingface/trl/pull/8172">huggingface/trl#8172</a>
+                <span class="pr-title">Fix ShareGPT role conversion in maybe_convert_to_chatml</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 8, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/argoproj/argo-cd/pull/30851">argoproj/argo-cd#30851</a>
+                <span class="pr-title">fix(appset): list generator returns corrupted error for non-string element values</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 7, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/argoproj/argo-cd/pull/30853">argoproj/argo-cd#30853</a>
+                <span class="pr-title">fix: anchor isValidAction patterns so prefixed or embedded verbs are rejected</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 7, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/pypa/packaging/pull/1502">pypa/packaging#1502</a>
+                <span class="pr-title">Stop requirement specifier tokens from swallowing commas after === versions</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 7, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/argoproj/argo-cd/pull/30586">argoproj/argo-cd#30586</a>
+                <span class="pr-title">fix: Make NormalizeGitURL idempotent (SSH port corruption, &quot;.git&quot; trimmed pre-parse)</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 29, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/cli/cli/pull/14860">cli/cli#14860</a>
+                <span class="pr-title">fix(issue develop): don&#x27;t fail --base outside a git repository</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 29, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/kubevirt/kubevirt/pull/19557">kubevirt/kubevirt#19557</a>
+                <span class="pr-title">automation: Keep approved-vep label when VEP project query fails</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 21, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/external-secrets/external-secrets/pull/7095">external-secrets/external-secrets#7095</a>
+                <span class="pr-title">docs(aws): clarify PushSecret resource policy permissions and removal behaviour</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 21, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/external-secrets/external-secrets/pull/7156">external-secrets/external-secrets#7156</a>
+                <span class="pr-title">docs(aws): clarify PushSecret resource policy permissions and removal…</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 21, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/kubevirt/kubevirt/pull/19556">kubevirt/kubevirt#19556</a>
+                <span class="pr-title">fix: keep approved-vep label when VEP project query fails</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 20, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/projectcontour/contour/pull/7766">projectcontour/contour#7766</a>
+                <span class="pr-title">Add metrics for /healthz endpoint</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 12, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/projectcontour/contour/pull/7765">projectcontour/contour#7765</a>
+                <span class="pr-title">Add metrics for /healthz endpoint</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 12, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/prometheus-operator/prometheus-operator/pull/8876">prometheus-operator/prometheus-operator#8876</a>
+                <span class="pr-title">Fix `regex: &quot;&quot;` in relabel configs being dropped from generated configuration</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 10, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/external-secrets/external-secrets/pull/7094">external-secrets/external-secrets#7094</a>
+                <span class="pr-title">docs(aws): clarify PushSecret resource policy permissions and removal behaviour</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed October 7, 2026.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/JesseHoch/learn-terraform-github-actions/pull/319">JesseHoch/learn-terraform-github-actions#319</a>
+                <span class="pr-title">Added Workspace</span>
+                <span class="status status-closed">Closed</span>
+              </div>
+              <p class="pr-meta">Closed November 23, 2022.</p>
+            </li>
+          </ul>
+        </section>
       </main>
 
       <footer>
-        <p>All facts verified from github.com on December 1, 2026. Source: <a href="https://github.com/Sun-Wukhan">github.com/Sun-Wukhan</a>. This page is regenerated automatically from live GitHub data.</p>
+        <p>All facts verified from github.com on December 2, 2026. Source: <a href="https://github.com/Sun-Wukhan">github.com/Sun-Wukhan</a>. This page is regenerated automatically from live GitHub data.</p>
       </footer>
     </div>
   </body>

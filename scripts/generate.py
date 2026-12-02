@@ -2,9 +2,9 @@
 """Regenerate index.html for the open-source-proof site from live GitHub data.
 
 Data sources (public GitHub REST API):
-  - Search API: every PR authored by the user, split into merged-upstream
-    and open-under-review sections (PRs in the user's own repos and
-    closed-unmerged PRs are excluded).
+  - Search API: every PR authored by the user, split into merged-upstream,
+    open-under-review and closed-unmerged sections (PRs in the user's own
+    repos are excluded from all three).
   - Releases API: latest Sun-Wukhan/terraformer releases.
 Local data files:
   - data/notes.json: curated per-PR notes, keyed "owner/repo#number".
@@ -86,7 +86,7 @@ def fallback_note(item, repo):
 
 
 def build_sections(prs, notes):
-    merged, open_prs = [], []
+    merged, open_prs, closed = [], [], []
     for item in prs:
         repo = repo_of(item)
         if repo.split("/")[0] == USER:
@@ -105,9 +105,12 @@ def build_sections(prs, notes):
         elif pr.get("merged_at"):
             entry["merged"] = pr["merged_at"]
             merged.append(entry)
-        # closed-unmerged PRs are intentionally not showcased
+        else:
+            entry["closed"] = item["closed_at"]
+            closed.append(entry)
     merged.sort(key=lambda e: e["merged"], reverse=True)
-    return merged, open_prs
+    closed.sort(key=lambda e: e["closed"], reverse=True)
+    return merged, open_prs, closed
 
 
 def merged_item(e):
@@ -119,6 +122,20 @@ def merged_item(e):
                 <a class="pr-ref" href="{e['url']}">{html.escape(e['repo'])}#{e['number']}</a>
                 <span class="pr-title">{html.escape(e['title'])}</span>
                 <span class="status status-merged">Merged</span>
+              </div>
+              <p class="pr-meta">{meta}</p>
+            </li>"""
+
+
+def closed_item(e):
+    meta = f"Closed {fmt_date(e['closed'])}."
+    if e["note"]:
+        meta += f" {html.escape(e['note'])}"
+    return f"""            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="{e['url']}">{html.escape(e['repo'])}#{e['number']}</a>
+                <span class="pr-title">{html.escape(e['title'])}</span>
+                <span class="status status-closed">Closed</span>
               </div>
               <p class="pr-meta">{meta}</p>
             </li>"""
@@ -217,6 +234,15 @@ $open_rows
             </table>
           </div>
         </section>
+
+        <section aria-labelledby="closed-heading">
+          <h2 id="closed-heading">Closed pull requests</h2>
+          <p class="section-lede">Pull requests closed without merging, newest first.</p>
+
+          <ul class="merged-list">
+$closed_items
+          </ul>
+        </section>
       </main>
 
       <footer>
@@ -234,7 +260,7 @@ def main():
     current = (ROOT / "index.html").read_text()
     css = re.search(r"<style>\n(.*?)\n    </style>", current, re.S).group(1)
 
-    merged, open_prs = build_sections(fetch_authored_prs(), notes)
+    merged, open_prs, closed = build_sections(fetch_authored_prs(), notes)
     releases = [
         r for r in api_get(f"/repos/{USER}/terraformer/releases?per_page=5") if not r["draft"]
     ][:2]
@@ -251,10 +277,11 @@ def main():
         releases="\n".join(release_item(r, i == 0) for i, r in enumerate(releases)),
         merged_items="\n".join(merged_item(e) for e in merged),
         open_rows="\n".join(open_row(e) for e in open_prs),
+        closed_items="\n".join(closed_item(e) for e in closed),
         today=f"{today.strftime('%B')} {today.day}, {today.year}",
     )
     (ROOT / "index.html").write_text(page)
-    print(f"merged={len(merged)} open={len(open_prs)} releases={len(releases)}")
+    print(f"merged={len(merged)} open={len(open_prs)} closed={len(closed)} releases={len(releases)}")
 
 
 if __name__ == "__main__":
