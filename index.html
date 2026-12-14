@@ -510,6 +510,417 @@
           </ul>
         </section>
 
+        <section aria-labelledby="issues-heading">
+          <h2 id="issues-heading">Issues raised</h2>
+          <p class="section-lede">Bug reports filed in third-party projects, each one reproduced or verified against the code before filing. Nineteen of the 47 already have a fix pull request open from another contributor.</p>
+
+          <ul class="merged-list">
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/helm/helm/issues/33084">helm/helm#33084</a>
+                <span class="pr-title">provenance: ParseMessageBlock silently ignores everything after a second separator, so a signed package whose metadata contains a &quot;...&quot; line can never verify</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/helm/helm/pull/33085">#33085</a> by wangentong50-cmyk, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/helm/helm/issues/33082">helm/helm#33082</a>
+                <span class="pr-title">provenance: NewFromKeyring returns a nil error and a nil Entity when the key name matches nothing in the keyring, contradicting its doc comment</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/helm/helm/pull/33083">#33083</a> by wangentong50-cmyk, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/helm/helm/issues/33078">helm/helm#33078</a>
+                <span class="pr-title">strvals: an assignment ending in a closed list index with no value silently creates an empty list with no error, because listItem returns io.EOF and parse treats it as a clean end of input</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/helm/helm/pull/33079">#33079</a> by wangentong50-cmyk, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/helm/helm/issues/33075">helm/helm#33075</a>
+                <span class="pr-title">strvals: an assignment with an unterminated list index is silently dropped with no error, because keyIndex returns io.EOF and parse treats any error wrapping EOF as a clean end of input</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/helm/helm/pull/33076">#33076</a> by wangentong50-cmyk, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/helm/helm/issues/33067">helm/helm#33067</a>
+                <span class="pr-title">strvals: an assignment with an empty key is silently dropped with no error, because set guards the empty key but the parser never reports it</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/helm/helm/pull/33068">#33068</a> by wangentong50-cmyk, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/googleapis/python-genai/issues/3542">googleapis/python-genai#3542</a>
+                <span class="pr-title">tunings: an examples training dataset is silently dropped when creating a tuning job in Gemini Developer API mode, because _TuningDataset_to_mldev writes the examples to its local to_object and its only caller discards the return value</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3543">#3543</a> by wangentong50-cmyk, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/googleapis/python-genai/issues/3538">googleapis/python-genai#3538</a>
+                <span class="pr-title">tunings: learning_rate_multiplier is silently dropped when creating a tuning job in Gemini Developer API mode, because _CreateTuningJobConfig_to_mldev writes it to its local to_object instead of parent_object</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3539">#3539</a> by alexbieber, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/googleapis/python-genai/issues/3536">googleapis/python-genai#3536</a>
+                <span class="pr-title">_parse_schema_from_parameter: a pydantic model parameter&#x27;s fields with defaults are marked required and their defaults are dropped, because the recursive call rebuilds each field as a parameter with no default</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3541">#3541</a> by alexbieber, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/googleapis/python-genai/issues/3518">googleapis/python-genai#3518</a>
+                <span class="pr-title">operations: AsyncOperations.get never calls _verify_response, unlike the sync get and the async _get in the same file, so async video operation polling is skipped by replay verification</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3519">#3519</a> by AadityaBhuree, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/googleapis/python-genai/issues/3517">googleapis/python-genai#3517</a>
+                <span class="pr-title">LocalTokenizer.compute_tokens: the role list is built per part but the token list is built per text, so a part that produces zero or several texts mislabels every later TokensInfo and silently drops the rest</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Confirmed reproducible on main by a maintainer. Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3526">#3526</a> by Gaurav06Poddar, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/googleapis/python-genai/issues/3516">googleapis/python-genai#3516</a>
+                <span class="pr-title">chats: get_history returns the live internal history list, so caller code that appends to or pops from the result silently rewrites the chat session</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Confirmed reproducible on main by a maintainer. Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3525">#3525</a> by Gaurav06Poddar, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/terraform-docs/terraform-docs/issues/995">terraform-docs/terraform-docs#995</a>
+                <span class="pr-title">template: a description line with two space-surrounded emphasis spans gets the wrong underscores escaped, because EscapeCharacters reuses submatch indices computed before it mutates the line</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/996">#996</a> by minilan677-netizen, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/googleapis/python-genai/issues/3499">googleapis/python-genai#3499</a>
+                <span class="pr-title">parse_function_declaration_json_schema: a callable with no parameters loses its response schema, because the return annotation handling is nested inside the parameters check</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3500">#3500</a> by AadityaBhuree, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/kubernetes-sigs/external-dns/issues/7039">kubernetes-sigs/external-dns#7039</a>
+                <span class="pr-title">aws: a change that only adds or removes the multi-value answer routing policy is applied as an UPSERT instead of a delete and create, because requiresDeleteCreate does not check the multi-value answer property</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/kubernetes-sigs/external-dns/pull/7040">#7040</a> by A-RYAN-1, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/rclone/rclone/issues/10579">rclone/rclone#10579</a>
+                <span class="pr-title">lib/transform: getOptions reads the options cache without holding cacheLock, so concurrent Path calls race with updateCache writes</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/rclone/rclone/pull/10580">#10580</a> by Goldloli, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/terraform-docs/terraform-docs/issues/977">terraform-docs/terraform-docs#977</a>
+                <span class="pr-title">modulecalls: position sorting can scramble module calls across files, because sortModulecallsByPosition compares line numbers across different files</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/986">#986</a> by TejasLamba2006, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/terraform-docs/terraform-docs/issues/978">terraform-docs/terraform-docs#978</a>
+                <span class="pr-title">resources: an empty version constraint in required_providers panics with slice bounds out of range, because resourceVersion indexes the first byte of the constraint without checking it is non-empty</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/984">#984</a> by tonycoder-hub, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/terraform-docs/terraform-docs/issues/976">terraform-docs/terraform-docs#976</a>
+                <span class="pr-title">xml: a null member of a map value panics in Map.MarshalXML, because it calls Kind on the nil value&#x27;s type</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/988">#988</a> by xsalaices, open.</p>
+            </li>
+            <li class="merged-item">
+              <div class="pr-line">
+                <a class="pr-ref" href="https://github.com/terraform-docs/terraform-docs/issues/975">terraform-docs/terraform-docs#975</a>
+                <span class="pr-title">reader: a header or footer source file with exactly one matching line fails the whole module load with &quot;only 1 line&quot;, because a whole file scan treats a one line file as an error</span>
+                <span class="status status-open">Open</span>
+              </div>
+              <p class="pr-meta">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/989">#989</a> by xsalaices, open.</p>
+            </li>
+          </ul>
+
+          <p class="section-lede">All 47 issues, newest first, with state verified live on December 14, 2026.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Repository</th>
+                  <th scope="col">Issue</th>
+                  <th scope="col">Status / outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="repo">kubernetes-sigs/external-dns</td>
+                  <td class="pr"><a href="https://github.com/kubernetes-sigs/external-dns/issues/7061">#7061</a></td>
+                  <td class="note">Open. Targets.Less compares IP addresses as strings, so sorting puts 10.0.0.10 before 10.0.0.2.</td>
+                </tr>
+                <tr>
+                  <td class="repo">helm/helm</td>
+                  <td class="pr"><a href="https://github.com/helm/helm/issues/33084">#33084</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/helm/helm/pull/33085">#33085</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">helm/helm</td>
+                  <td class="pr"><a href="https://github.com/helm/helm/issues/33082">#33082</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/helm/helm/pull/33083">#33083</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">helm/helm</td>
+                  <td class="pr"><a href="https://github.com/helm/helm/issues/33078">#33078</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/helm/helm/pull/33079">#33079</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">helm/helm</td>
+                  <td class="pr"><a href="https://github.com/helm/helm/issues/33075">#33075</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/helm/helm/pull/33076">#33076</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">helm/helm</td>
+                  <td class="pr"><a href="https://github.com/helm/helm/issues/33067">#33067</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/helm/helm/pull/33068">#33068</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">kubernetes-sigs/external-dns</td>
+                  <td class="pr"><a href="https://github.com/kubernetes-sigs/external-dns/issues/7053">#7053</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">jetstack/version-checker</td>
+                  <td class="pr"><a href="https://github.com/jetstack/version-checker/issues/484">#484</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">kubernetes-sigs/external-dns</td>
+                  <td class="pr"><a href="https://github.com/kubernetes-sigs/external-dns/issues/7052">#7052</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3542">#3542</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3543">#3543</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3538">#3538</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3539">#3539</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3536">#3536</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3541">#3541</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/997">#997</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3518">#3518</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3519">#3519</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3517">#3517</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3526">#3526</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3516">#3516</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3525">#3525</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/995">#995</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/996">#996</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/993">#993</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/992">#992</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/991">#991</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/990">#990</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3511">#3511</a></td>
+                  <td class="note">Closed.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3499">#3499</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/googleapis/python-genai/pull/3500">#3500</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">ansible/ansible</td>
+                  <td class="pr"><a href="https://github.com/ansible/ansible/issues/88041">#88041</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">hashicorp/terraform</td>
+                  <td class="pr"><a href="https://github.com/hashicorp/terraform/issues/39617">#39617</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">rclone/rclone</td>
+                  <td class="pr"><a href="https://github.com/rclone/rclone/issues/10579">#10579</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/rclone/rclone/pull/10580">#10580</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">kubernetes-sigs/external-dns</td>
+                  <td class="pr"><a href="https://github.com/kubernetes-sigs/external-dns/issues/7039">#7039</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/kubernetes-sigs/external-dns/pull/7040">#7040</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3472">#3472</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3469">#3469</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/973">#973</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">jetstack/version-checker</td>
+                  <td class="pr"><a href="https://github.com/jetstack/version-checker/issues/483">#483</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/971">#971</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/970">#970</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">jetstack/version-checker</td>
+                  <td class="pr"><a href="https://github.com/jetstack/version-checker/issues/482">#482</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">jetstack/version-checker</td>
+                  <td class="pr"><a href="https://github.com/jetstack/version-checker/issues/481">#481</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">jetstack/version-checker</td>
+                  <td class="pr"><a href="https://github.com/jetstack/version-checker/issues/480">#480</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">jetstack/version-checker</td>
+                  <td class="pr"><a href="https://github.com/jetstack/version-checker/issues/479">#479</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3446">#3446</a></td>
+                  <td class="note">Closed.</td>
+                </tr>
+                <tr>
+                  <td class="repo">googleapis/python-genai</td>
+                  <td class="pr"><a href="https://github.com/googleapis/python-genai/issues/3476">#3476</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/985">#985</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/983">#983</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/982">#982</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/979">#979</a></td>
+                  <td class="note">Open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/978">#978</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/984">#984</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/977">#977</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/986">#986</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/976">#976</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/988">#988</a> open.</td>
+                </tr>
+                <tr>
+                  <td class="repo">terraform-docs/terraform-docs</td>
+                  <td class="pr"><a href="https://github.com/terraform-docs/terraform-docs/issues/975">#975</a></td>
+                  <td class="note">Fix pull request <a href="https://github.com/terraform-docs/terraform-docs/pull/989">#989</a> open.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
         <section aria-labelledby="open-heading">
           <h2 id="open-heading">Open pull requests under review</h2>
           <p class="section-lede">Open pull requests, verified open on December 14, 2026.</p>
